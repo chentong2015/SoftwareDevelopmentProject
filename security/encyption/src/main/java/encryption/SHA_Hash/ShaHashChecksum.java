@@ -17,16 +17,19 @@ public class ShaHashChecksum {
     // Hash加密相同数据生成相同结果
     // source data -> fO7TVu47Y5V9tYA9VgcrDY5R32sMLABLeJ4343mZmJA=
     public static void main(String[] args) throws NoSuchAlgorithmException {
-        String value = "source data";
+        String value1 = "country:LIBYA";
+        String value2 = "country:LIBYAcontent:Tripoli";
+        String value3 = "country:NETHERLANDScity:The Haguestate:South Holland";
+
         ShaHashChecksum checksumBuilder = new ShaHashChecksum();
-        String checksum = checksumBuilder.messageDigest(value);
+        String checksum = checksumBuilder.messageDigest(value3);
         System.out.println(checksum);
     }
 
     public String messageDigest(String string) throws NoSuchAlgorithmException {
         MessageDigest messageDigest = MessageDigest.getInstance(HASH_FUNCTION);
         byte[] digestBytes = messageDigest.digest(string.getBytes(StandardCharsets.UTF_8));
-        return toBase64(digestBytes);
+        return toHex(digestBytes);
     }
 
     // Hex (Base16) encoder 转成十六进制编码字符
